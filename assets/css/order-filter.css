@@ -1,0 +1,502 @@
+ /* -------------------------------- 
+		xtab-filter 
+	-------------------------------- */
+	.order-tab-filter-wrapper {
+        background-color: #ffffff;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+        z-index: 1;
+      }
+      .order-tab-filter-wrapper:after {
+        content: "";
+        display: table;
+        clear: both;
+      }
+  
+      .order-tab-filter {
+        /* tabbed navigation style on mobile - dropdown */
+        position: relative;
+        height: 50px;
+        width: 140px;
+        margin: 0 auto;
+        z-index: 1;
+      }
+      .order-tab-filter::after {
+        /* small arrow icon */
+        content: '';
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        bottom: auto;
+        -webkit-transform: translateY(-50%);
+        -moz-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        -o-transform: translateY(-50%);
+        transform: translateY(-50%);
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        background: url("../img/cd-icon-arrow.svg") no-repeat center center;
+        -webkit-transition: all 0.3s;
+        -moz-transition: all 0.3s;
+        transition: all 0.3s;
+        pointer-events: none;
+      }
+      .order-tab-filter ul {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: #ffffff;
+        box-shadow: inset 0 -2px 0 #41307c;
+      }
+      .order-tab-filter li {
+        display: none;
+      }
+      .order-tab-filter li:first-child {
+        /* this way the placehodler is alway visible */
+        display: block;
+      }
+      .order-tab-filter a {
+        display: block;
+        /* set same size of the .order-tab-filter */
+        height: 50px;
+        width: 140px;
+        line-height: 50px;
+        padding-left: 14px;
+      }
+      .order-tab-filter a.selected {
+        background: #41307c;
+        color: #ffffff;
+      }
+      .order-tab-filter.is-open::after {
+        /* small arrow rotation */
+        -webkit-transform: translateY(-50%) rotate(-180deg);
+        -moz-transform: translateY(-50%) rotate(-180deg);
+        -ms-transform: translateY(-50%) rotate(-180deg);
+        -o-transform: translateY(-50%) rotate(-180deg);
+        transform: translateY(-50%) rotate(-180deg);
+      }
+      .order-tab-filter.is-open ul {
+        box-shadow: inset 0 -2px 0 #41307c, 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+      .order-tab-filter.is-open ul li {
+        display: block;
+      }
+      .order-tab-filter.is-open .placeholder a {
+        /* reduces the opacity of the placeholder on mobile when the menu is open */
+        opacity: .4;
+      }
+      @media only screen and (min-width: 768px) {
+        .order-tab-filter {
+          /* tabbed navigation style on medium devices */
+          width: auto;
+          cursor: auto;
+        }
+        .order-tab-filter::after {
+          /* hide the arrow */
+          display: none;
+        }
+        .order-tab-filter ul {
+          background: transparent;
+          position: static;
+          box-shadow: none;
+          text-align: center;
+        }
+        .order-tab-filter li {
+          display: inline-block;
+        }
+        .order-tab-filter li.placeholder {
+          display: none !important;
+        }
+        .order-tab-filter a {
+          display: inline-block;
+          padding: 0 1em;
+          width: auto;
+          color: #9a9a9a;
+          text-transform: uppercase;
+          font-weight: 700;
+          font-size: 1.3rem;
+        }
+        .no-touch .order-tab-filter a:hover {
+          color: #41307c;
+        }
+        .order-tab-filter a.selected {
+          background: transparent;
+          color: #41307c;
+          /* create border bottom using box-shadow property */
+          box-shadow: inset 0 -2px 0 #41307c;
+        }
+        .order-tab-filter.is-open ul li {
+          display: inline-block;
+        }
+      }
+      @media only screen and (min-width: 1170px) {
+        .order-tab-filter {
+          /* tabbed navigation on big devices */
+          width: 100%;
+          float: right;
+          margin: 0;
+          -webkit-transition: width 0.3s;
+          -moz-transition: width 0.3s;
+          transition: width 0.3s;
+        }
+        .order-tab-filter.filter-is-visible {
+          /* reduce width when filter is visible */
+          width: 80%;
+        }
+      }
+  
+      /* -------------------------------- 
+  
+      xgallery 
+  
+      -------------------------------- */
+      .order-gallery div.order-mix {
+        /*margin-bottom: 1.6em;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);*/
+        display: none;
+      }
+      .order-gallery li.gap {
+        /* used in combination with text-align: justify to align gallery elements */
+        opacity: 0;
+        height: 0;
+        display: inline-block;
+      }
+      .order-gallery button {
+        display: block;
+        width: 100%;
+      }
+      .order-gallery .order-fail-message {
+        display: none;
+        text-align: center;
+      }
+      
+      /* -------------------------------- 
+  
+      xfilter 
+  
+      -------------------------------- */
+      .order-filter {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100%;
+        background: #ffffff;
+        box-shadow: 4px 4px 20px transparent;
+        z-index: 2;
+        /* Force Hardware Acceleration in WebKit */
+        -webkit-transform: translateZ(0);
+        -moz-transform: translateZ(0);
+        -ms-transform: translateZ(0);
+        -o-transform: translateZ(0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        -webkit-transform: translateX(-100%);
+        -moz-transform: translateX(-100%);
+        -ms-transform: translateX(-100%);
+        -o-transform: translateX(-100%);
+        transform: translateX(-100%);
+        -webkit-transition: -webkit-transform 0.3s, box-shadow 0.3s;
+        -moz-transition: -moz-transform 0.3s, box-shadow 0.3s;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .order-filter::before {
+        /* top colored bar */
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 50px;
+        width: 100%;
+        background-color: #41307c;
+        z-index: 2;
+      }
+      .order-filter form {
+        padding: 70px 20px;
+      }
+      .order-filter .order-close {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 50px;
+        line-height: 50px;
+        width: 60px;
+        color: #ffffff;
+        font-size: 1.3rem;
+        text-align: center;
+        background: #37296a;
+        opacity: 0;
+        -webkit-transition: opacity 0.3s;
+        -moz-transition: opacity 0.3s;
+        transition: opacity 0.3s;
+        z-index: 3;
+      }
+      .no-touch .order-filter .order-close:hover {
+        background: #32255f;
+      }
+      .order-filter.filter-is-visible {
+        -webkit-transform: translateX(0);
+        -moz-transform: translateX(0);
+        -ms-transform: translateX(0);
+        -o-transform: translateX(0);
+        transform: translateX(0);
+        box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      .order-filter.filter-is-visible .order-close {
+        opacity: 1;
+      }
+      @media only screen and (min-width: 1170px) {
+        .order-filter {
+          width: 20%;
+        }
+        .order-filter form {
+          padding: 70px 10%;
+        }
+      }
+  
+      .order-filter-trigger {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 50px;
+        line-height: 50px;
+        width: 60px;
+        /* image replacement */
+        overflow: hidden;
+        text-indent: 100%;
+        color: transparent;
+        white-space: nowrap;
+        background: transparent url("../img/cd-icon-filter.svg") no-repeat center center;
+        z-index: 3;
+      }
+      .order-filter-trigger.filter-is-visible {
+        pointer-events: none;
+      }
+      @media only screen and (min-width: 1170px) {
+        .order-filter-trigger {
+          width: auto;
+          left: 2%;
+          text-indent: 0;
+          color: #9a9a9a;
+          text-transform: uppercase;
+          font-size: 1.3rem;
+          font-weight: 700;
+          padding-left: 24px;
+          background-position: left center;
+          -webkit-transition: color 0.3s;
+          -moz-transition: color 0.3s;
+          transition: color 0.3s;
+        }
+        .no-touch .order-filter-trigger:hover {
+          color: #41307c;
+        }
+        .order-filter-trigger.filter-is-visible, .order-filter-trigger.filter-is-visible:hover {
+          color: #ffffff;
+        }
+      }
+  
+      /* -------------------------------- 
+  
+      xcustom form elements 
+  
+      -------------------------------- */
+      .order-filter-block {
+        margin-bottom: 1.6em;
+      }
+      .order-filter-block h4 {
+        /* filter block title */
+        position: relative;
+        margin-bottom: .2em;
+        padding: 10px 0 10px 20px;
+        color: #9a9a9a;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 1.3rem;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        cursor: pointer;
+      }
+      .no-touch .order-filter-block h4:hover {
+        color: #41307c;
+      }
+      .order-filter-block h4::before {
+        /* arrow */
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 16px;
+        height: 16px;
+        background: url("../img/cd-icon-arrow.svg") no-repeat center center;
+        -webkit-transform: translateY(-50%);
+        -moz-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        -o-transform: translateY(-50%);
+        transform: translateY(-50%);
+        -webkit-transition: -webkit-transform 0.3s;
+        -moz-transition: -moz-transform 0.3s;
+        transition: transform 0.3s;
+      }
+      .order-filter-block h4.closed::before {
+        -webkit-transform: translateY(-50%) rotate(-90deg);
+        -moz-transform: translateY(-50%) rotate(-90deg);
+        -ms-transform: translateY(-50%) rotate(-90deg);
+        -o-transform: translateY(-50%) rotate(-90deg);
+        transform: translateY(-50%) rotate(-90deg);
+      }
+      .order-filter-block input, .order-filter-block select,
+      .order-filter-block .radio-label::before,
+      .order-filter-block .checkbox-label::before {
+        /* shared style for input elements */
+        font-family: "Open Sans", sans-serif;
+        border-radius: 0;
+        background-color: #ffffff;
+        border: 2px solid #e6e6e6;
+      }
+      .order-filter-block input[type='search'],
+      .order-filter-block input[type='text'],
+      .order-filter-block select {
+        width: 100%;
+        padding: .8em;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        -ms-appearance: none;
+        -o-appearance: none;
+        appearance: none;
+        box-shadow: none;
+      }
+      .order-filter-block input[type='search']:focus,
+      .order-filter-block input[type='text']:focus,
+      .order-filter-block select:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: #41307c;
+      }
+      .order-filter-block input[type='search'] {
+        /* custom style for the search element */
+        border-color: transparent;
+        background-color: #e6e6e6;
+        /* prevent jump - ios devices */
+        font-size: 1.6rem !important;
+      }
+      .order-filter-block input[type='search']::-webkit-search-cancel-button {
+        display: none;
+      }
+      .order-filter-block .cd-select {
+        /* select element wrapper */
+        position: relative;
+      }
+      .order-filter-block .cd-select::after {
+        /* switcher arrow for select element */
+        content: '';
+        position: absolute;
+        z-index: 1;
+        right: 14px;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        -moz-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        -o-transform: translateY(-50%);
+        transform: translateY(-50%);
+        display: block;
+        width: 16px;
+        height: 16px;
+        background: url("../img/cd-icon-arrow.svg") no-repeat center center;
+        pointer-events: none;
+      }
+      .order-filter-block select {
+        cursor: pointer;
+        font-size: 1.4rem;
+      }
+      .order-filter-block select::-ms-expand {
+        display: none;
+      }
+      .order-filter-block .list li {
+        position: relative;
+        margin-bottom: .8em;
+      }
+      .order-filter-block .list li:last-of-type {
+        margin-bottom: 0;
+      }
+      .order-filter-block input[type=radio],
+      .order-filter-block input[type=checkbox] {
+        /* hide original check and radio buttons */
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+        z-index: 2;
+      }
+      .order-filter-block .checkbox-label,
+      .order-filter-block .radio-label {
+        padding-left: 24px;
+        font-size: 1.4rem;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      .order-filter-block .checkbox-label::before, .order-filter-block .checkbox-label::after,
+      .order-filter-block .radio-label::before,
+      .order-filter-block .radio-label::after {
+        /* custom radio and check boxes */
+        content: '';
+        display: block;
+        position: absolute;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        -moz-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        -o-transform: translateY(-50%);
+        transform: translateY(-50%);
+      }
+      .order-filter-block .checkbox-label::before,
+      .order-filter-block .radio-label::before {
+        width: 16px;
+        height: 16px;
+        left: 0;
+      }
+      .order-filter-block .checkbox-label::after,
+      .order-filter-block .radio-label::after {
+        /* check mark - hidden */
+        display: none;
+      }
+      .order-filter-block .checkbox-label::after {
+        /* check mark style for check boxes */
+        width: 16px;
+        height: 16px;
+        background: url("../img/cd-icon-check.svg") no-repeat center center;
+      }
+      .order-filter-block .radio-label::before,
+      .order-filter-block .radio-label::after {
+        border-radius: 50%;
+      }
+      .order-filter-block .radio-label::after {
+        /* check mark style for radio buttons */
+        width: 6px;
+        height: 6px;
+        background-color: #ffffff;
+        left: 5px;
+      }
+      .order-filter-block input[type=radio]:checked + label::before,
+      .order-filter-block input[type=checkbox]:checked + label::before {
+        border-color: #41307c;
+        background-color: #41307c;
+      }
+      .order-filter-block input[type=radio]:checked + label::after,
+      .order-filter-block input[type=checkbox]:checked + label::after {
+        display: block;
+      }
+  
+      @-moz-document url-prefix() {
+        /* hide custom arrow on Firefox - select element */
+        .order-filter-block .cd-select::after {
+          display: none;
+        }
+      }
+  
