@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)http://localhost:82/pos/index.php?module=pos -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta charset="utf-8">
+        <title>POS Module | Stock Manager Advance</title>
+        <script type="text/javascript"> if (parent.frames.length !== 0) { top.location = 'http://localhost:82/pos/index.php?module=pos'; } </script>
+        <!--<base href="http://localhost:82/pos/">--><base href=".">
+        <meta http-equiv="cache-control" content="max-age=0">
+        <meta http-equiv="cache-control" content="no-cache">
+        <meta http-equiv="expires" content="0">
+        <meta http-equiv="pragma" content="no-cache">
+        <link rel="shortcut icon" href="http://localhost:82/pos/images/favicon.ico">
+        <script src="./POS Module _ Stock Manager Advance_files/content.js"></script><link rel="stylesheet" href="./POS Module _ Stock Manager Advance_files/bootstrap-blue.css" type="text/css">
+        <link rel="stylesheet" href="./POS Module _ Stock Manager Advance_files/posajax.css" type="text/css">
+        <link rel="stylesheet" href="./POS Module _ Stock Manager Advance_files/print.css" type="text/css" media="print">
+        <script type="text/javascript" src="./POS Module _ Stock Manager Advance_files/jquery-1.7.2.min.js"></script>
+        <!--[if lt IE 9]><link rel="stylesheet" type="text/css" href="http://localhost:82/pos/assets/css/ie.css" /><![endif]-->
+        <script type="text/javascript" src="./POS Module _ Stock Manager Advance_files/bootstrap.min.js"></script>
+        <script type="text/javascript" src="./POS Module _ Stock Manager Advance_files/jquery-ui.js"></script>
+        <script type="text/javascript" src="./POS Module _ Stock Manager Advance_files/jquery.keyboard.js"></script>
+        <script type="text/javascript" src="./POS Module _ Stock Manager Advance_files/jquery.carouFredSel-6.2.1.js"></script>
+        <script type="text/javascript" src="./POS Module _ Stock Manager Advance_files/bootbox.min.js"></script>
+        <style type="text/css">
+            .navbar-fixed-top { position:static; }
+            #content { padding-top: 10px; }
+        </style>
+    </head>
+    <body>
+        <div id="wrapper">
+            <div class="navbar navbar-fixed-top">
+                <div class="navbar-inner" style="padding-left:10px;">
+                    <button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse"> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+                    <button type="button" class="btn btn-navbar menu-collapse"> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+                    <a class="brand" href="http://localhost:82/pos/"><img src="./POS Module _ Stock Manager Advance_files/header_logo.png" alt="Stock Manager Advance"></a>
+                    <div class="nav-collapse collapse">
+                        <ul class="nav pull-right">
+                            <li class="dropdown"> <a href="http://localhost:82/pos/#" class="dropdown-toggle" data-toggle="dropdown">Hi, Owner! <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="http://localhost:82/pos/index.php?module=auth&view=change_password">Change Password</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="http://localhost:82/pos/index.php?module=auth&view=logout">Logout</a></li>
+                                </ul>
+                            </li>
+                            <!--<li class="visible-desktop"><a class="external" href="http://www.tecdiary.net/support/pos-module/" target="_blank"><i class="icon-question-sign icon-white"></i></a></li>-->
+                        </ul>
+                        <ul class="nav pull-right">
+                            <li><a class="hdate"><span id="theTime">Friday, 8 May 2015, 04:34:10 PM</span></a></li>
+                            <li class="visible-desktop"><a href="http://localhost:82/pos/index.php?module=home">Home</a></li>
+                            <li class="visible-desktop"><a href="http://localhost:82/pos/index.php?module=pos&view=settings">POS Settings</a></li>
+                            <li class="dropdown"><a href="http://localhost:82/pos/#" class="dropdown-toggle" data-toggle="dropdown">Sales <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="http://localhost:82/pos/index.php?module=sales">Sales</a></li>
+                                    <li><a href="http://localhost:82/pos/index.php?module=pos&view=suspended_sales">Suspended Sales</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="btn btn-success hbtn" href="http://localhost:82/pos/#" id="todaySale">Today's Sale</a></li>
+                            <li class="visible-desktop"><a class="btn btn-warning hbtn" href="http://localhost:82/pos/index.php?module=reports&view=products">1 Product Alerts</a></li>                            <li class="divider-vertical"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="content">
+                <div class="c1">
+                    <div class="pos">
+                                                            <div id="pos"> <form action="./POS Module _ Stock Manager Advance_files/POS Module _ Stock Manager Advance.html" method="post" accept-charset="utf-8"><div style="display:none">
+<input type="hidden" name="csrf_sma" value="22779d1eed41c7be7d9675c05c387d80">
+</div>                            <div id="leftdiv">
+                                <div id="printhead">
+                                    <h4 style="text-transform:uppercase;">Stock Manager Advance</h4>
+<h5 style="text-transform:uppercase;">Order List</h5>Date 08/05/2015                                </div>
+                                <div id="lefttop">
+                                    <div style="clear:left;"></div>
+                                    <input value="Test Customer" id="customer" name="customer" class="customer ui-autocomplete-input" style="width:330px;float: left;" placeholder="Customer - Type 2 char for suggestions" onclick="this.select();" autocomplete="off"><span role="status" aria-live="polite" class="ui-helper-hidden-accessible"></span>
+                                    <a href="http://localhost:82/pos/#" id="showCustomerModal" role="button" data-toggle="modal" style="float: right;width:22px;height:22px; margin-top:-1px; border: 0;"><img src="./POS Module _ Stock Manager Advance_files/plus-icon.png" alt="+"></a>
+
+                                    <div style="clear:left;"></div>
+                                    <input id="scancode" name="code" class="scancode" style="width:370px; border: 1px solid #00ACED; color: #00ACED;" placeholder="Barcode Scanner" autocomplete="off">
+                                    <div style="clear:both;"></div>
+                                </div>
+
+                                <div id="print">
+                                    <div id="prodiv">
+                                        <div style="background-color:#333;">
+                                            <table id="title_table" border="0" cellpadding="0" cellspacing="0">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 30px; color:#FFF;padding:5px 0; font-weight:normal;"><i class="icon-trash icon-white"></i></th>
+                                                        <th style="width: 200px; color:#FFF;padding:5px 0; font-weight:normal;">Product</th>
+                                                        <th style="width: 42px; color:#FFF;padding:5px 0; font-weight:normal;">Qty</th>
+                                                        <th style="width: 82px; color:#FFF; padding:5px 0; font-weight:normal;">Price</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                        <div id="protbldiv">
+                                            <table border="0" cellpadding="0" cellspacing="0" class="protable" id="saletbl">
+                                                <tbody>
+                                                <tr id="row_10202"><td id="satu" style="text-align:center; width: 27px;"><button type="button" class="del_row" id="del-10202" value="30"><i class="icon-trash"></i></button></td><td><input type="hidden" name="product1" value="130" id="product-10202"><input type="hidden" name="serial1" value="" id="serial-10202"><input type="hidden" name="tax_rate1" value="1" id="tax_rate-10202"><input type="hidden" name="discount1" value="1" id="discount-10202"><a href="http://localhost:82/pos/#" id="model-10202" class="code">Pani puri</a><input type="hidden" name="price1" value="30.00" id="oprice-10202"></td><td style="text-align:center;"><input class="keyboard" onclick="this.select();" name="quantity1" type="text" value="1" autocomplete="off" id="quantity-10202"></td><td style="padding-right: 10px; text-align:right;"><input type="text" class="price" name="unit_price1" value="30.00" id="price-10202"></td></tr></tbody>
+                                            </table>
+                                            <div style="clear:both;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="clear:both;"></div>
+                                    <table id="totalTable" style="width:100%; float:right; border: 1px solid #666; padding:5px; font-size: 14px; color:#000; background: #FFF;">
+                                        <tbody><tr>
+                                            <td style="padding-left:10px; text-align:left; font-weight:normal;">Total Items</td>
+                                            <td style="text-align:right; padding-right:10px; font-size: 14px; font-weight:bold;"><span id="count">1</span></td>
+                                            <td style="padding-left:10px; text-align:left;">Total</td>
+                                            <td style="text-align:right; padding-right:10px; font-size: 14px; font-weight:bold;"><span id="total">30.00</span></td>
+                                        </tr>
+                                            <tr>
+                                                                                                                                                        <td style="padding-left:10px; text-align:left; font-weight:normal;">Tax 1</td>
+                                                    <td style="text-align:right; padding-right:10px; font-size: 14px; font-weight:bold;"><span id="tax">0.00</span></td>
+                                                    <td style="padding-left:10px; text-align:left; font-weight:normal;">No Tax</td>
+                                                    <td style="text-align:right; padding-right:10px; font-size: 14px; font-weight:bold;"><span id="tax2">0.00</span></td>
+                                                </tr>
+                                        <tr>
+                                            <td style="padding-left:10px; text-align:left; " colspan="2">Discount</td>
+                                            <td style="text-align:right; padding-right:10px; font-weight:bold;" colspan="2"><span id="ds">0.00</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px 0px 5px 10px; text-align:left; border-top: 1px solid #666; font-weight:bold; background:#333; color:#FFF;" colspan="2">Total Payable</td>
+                                            <td style="text-align:right; padding:5px 10px 5px 0px; font-size: 14px;border-top: 1px solid #666; font-weight:bold; background:#333; color:#FFF;" colspan="2"><span id="total-payable">30.00</span></td>
+                                        </tr>
+                                    </tbody></table>
+                                </div>
+
+                                <!--<div id="printfooter">  </div>-->
+                                <div id="botbuttons" style="text-align:center;">
+                                    <input type="hidden" name="biller" id="biller" value="1">
+                                    <input type="hidden" name="warehouse" id="warehouse" value="1">
+                                    <input type="hidden" name="paid_val" id="paid_val" value="">
+                                    <input type="hidden" name="cc_no_val" id="cc_no_val" value="">
+                                    <input type="hidden" name="cc_holder_val" id="cc_holder_val" value="">
+                                    <input type="hidden" name="cheque_no_val" id="cheque_no_val" value="">
+                                    <button type="button" class="red bot" id="cancel">Cancel</button>
+                                    <button type="button" class="cyan bot" id="print" onclick="window.print(); return false;">Print</button>
+                                    <button type="button" class="yellow bot" id="suspend" style="margin-right: 0;">Suspen</button>
+                                    <button type="button" class="pg" id="payment" style="margin-left: auto; margin-right: auto; width:100%;">Payment</button>
+                                </div>
+                                <div style="clear:both; height:5px;"></div>
+                                <div id="num">
+                                    <div id="icon"></div>
+                                </div>
+                                <span id="hidesuspend"></span>
+                                <input type="hidden" name="rpaidby" id="rpaidby" value="cash" style="display: none;">
+                                <input type="hidden" name="count" id="total_item" value="0" style="display: none;">
+                                <input type="submit" id="submit" value="Submit Sale" style="display: none;">
+                            </div>
+</form>                            <div id="cp">
+                                <div id="cpinner">
+                                    <div id="catContainer">
+                                        <div class="list_carousel">
+                                            <div class="caroufredsel_wrapper" style="display: block; text-align: center; float: none; position: relative; top: auto; right: auto; bottom: auto; left: auto; z-index: auto; width: 780px; height: 38px; margin: 0px; overflow: hidden;"><ul id="cats" style="text-align: left; float: none; position: absolute; top: 0px; right: auto; bottom: auto; left: 0px; margin: 0px; width: 1820px; height: 38px;">
+                                                    <li><button id="category" type="button" value="1" class="gray">
+			Category 1</button></li><li><button id="category" type="button" value="2" class="gray">
+			vegeterian</button></li><li><button id="category" type="button" value="3" class="gray">
+			non-vegeterian</button></li><li><button id="category" type="button" value="4" class="gray">
+			jain foods</button></li>                                            </ul></div>
+                                            <a class="prev hidden" id="prev2" href="http://localhost:82/pos/#" style="display: none;"><span>prev</span></a> <a class="next hidden" id="next2" href="http://localhost:82/pos/#" style="display: none;"><span>next</span></a>
+                                            <div class="pagination hidden" id="pager2" style="display: none;"><a href="http://localhost:82/pos/#" class="selected"><span>1</span></a></div>
+                                        </div>
+                                    </div>
+                                    <div class="quick-menu">
+                                        <div id="proContainer">
+                                            <div id="ajaxproducts">
+                                                <div id="proajax"><div><div>
+			<button id="product-0405" type="button" value="320" class="green"><i><img src="./POS Module _ Stock Manager Advance_files/default.png"></i><span><span>koya kaju</span></span></button>
+			<button id="product-0406" type="button" value="330" class="green"><i><img src="./POS Module _ Stock Manager Advance_files/default.png"></i><span><span>shahi paneer</span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button><button type="button" value="0" class="tr" style="cursor: default !important;"><i></i><span></span></button></div></div></div><button id="previous" type="button" class="blue" style="z-index:10002;"><i><img src="./POS Module _ Stock Manager Advance_files/previous.png" alt="previous"></i><span><span>Previous</span></span></button><button id="next" type="button" class="blue" style="z-index:10003;"><i><img src="./POS Module _ Stock Manager Advance_files/next.png" alt="next"></i><span><span>Next</span></span></button></div>                                                </div>
+                                            </div>
+                                            <div style="clear:both;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="clear:both;"></div>
+                        </div>
+                        <div style="clear:both;"></div>
+                    </div>
+                    <div style="clear:both;"></div>
+                </div>
+            
+        
+        <div id="itemModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h3 id="myModalLabel"></h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <input type="hidden" id="itemRowId" value="">
+                                            <div class="control-group">
+                            <label class="control-label" for="tax1">Tax 1</label>
+                            <div class="controls">
+    <select name="tax1" id="item_tax">
+<option value="1">No Tax</option>
+<option value="2" selected="selected">VAT</option>
+<option value="3">GST</option>
+</select>                            </div>
+                        </div>
+                                                                <div class="control-group">
+                            <label class="control-label" for="discount">Discount</label>
+                            <div class="controls">
+    <select name="discount" id="item_discount">
+<option value="1" selected="selected">No Discount</option>
+<option value="2">2.5 Percent</option>
+<option value="3">5 Percent</option>
+<option value="4">10 Percent</option>
+</select>                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="serial_no">Serial No</label>
+                            <div class="controls"> <input type="text" name="serial_no" value="" id="item_serial_no"> </div>
+                        </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
+                <button class="btn btn-primary" id="updateRow">Save</button>
+            </div>
+        </div>
+        <div id="paymentModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h3 id="paymentModalLabel">Finalize Sale</h3>
+            </div>
+            <div class="modal-body">
+                <div id="paymentdiv"></div>
+                <div class="well form-horizontal" style="margin-bottom:0;"><div class="control-group" style="font-weight:bold;">
+                        <div class="control-group">
+                            <label class="control-label" id="warehouse_l">Warehouse</label>
+                            <div class="controls">  <select name="s_warehouse" id="s_warehouse" data-placeholder="Select Warehouse" required="required" data-error="Warehouse is required or need attention.">
+<option value="">Select Warehouse</option>
+<option value="1" selected="selected">Warehouse 1</option>
+</select> </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" id="s_biller">Biller</label>
+                            <div class="controls">  <select name="s_biller" id="s_biller" data-placeholder="Select Biller" required="required" data-error="Biller is required or need attention.">
+<option value="">Select Biller</option>
+<option value="1" selected="selected">Mian Saleem</option>
+</select> </div>
+                        </div>
+                        <div class="control-label" style="padding-top:0;font-weight:bold;">Total Payable:</div><div class="controls"><span style="background: #FFFF99; border-radius:5px; padding: 5px 10px; color: #000;"><span id="twt">30.00</span></span></div></div> <div class="control-group" style="font-weight:bold;"><div class="control-label" style="padding-top:0;font-weight:bold;">Total Items:</div><div class="controls"><span style="background: #FFFF99; border-radius:5px; padding: 5px 10px; color: #000;"><span id="item_count">1</span></span></div></div> <div class="control-group"><label class="control-label" for="paid_by">Paid by</label><div class="controls"><select name="paid_by" id="paid_by"><option value="cash">Cash</option><option value="CC">Credit Card</option><option value="Cheque">Cheque</option></select></div></div> <div class="pcash"><div class="control-group"><label class="control-label" for="paid-amount">Paid</label><div class="controls"><input type="text" id="paid-amount" class="pa ui-keyboard-input ui-widget-content ui-corner-all" aria-haspopup="true" role="textbox"></div></div> <div class="control-group" style="font-weight:bold;"><div class="control-label" style="padding-top:0;font-weight:bold;">Change:</div><div class="controls"><span style="background: #FFFF99; border-radius:5px; padding: 5px 10px; color: #000;" id="balance"></span></div></div></div>
+                            <div class="pcc" style="display:none;"><div class="control-group"><label class="control-label" for="paid-amount">Credit Card No</label><div class="controls"><input type="text" id="pcc"></div></div>
+                                <div class="control-group"><label class="control-label" for="paid-amount">Holder Name</label><div class="controls"><input type="text" id="pcc_holder"></div></div>
+                            </div>
+            
+             
+              <div class="pcheque" style="display:none;">
+                  <div class="control-group"><label class="control-label" for="paid-amount">Cheque No</label><div class="controls"><input type="text" id="cheque_no"></div></div>
+              </div>
+                        </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
+                <button class="btn btn-primary" id="submit-sale">Submit</button>
+            </div>
+        </div>
+        <div id="customerModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="customerModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h3 id="customerModalLabel">New Customer</h3>
+            </div>
+            <div class="modal-body">
+                <div id="customerError"></div>
+                <div class="control-group">
+                    <label class="control-label" for="company">Company: Use - (dash/minus) to bypass this feild.</label>
+                    <div class="controls"> <input type="text" name="company" value="" class="input-block-level tip" title="Use - (dash/minus) to bypass this feild." id="company"> </div>
+                </div>
+                <div style="width:100%">
+                    <div style="width: 48%; float:left;">
+                        <div class="control-group">
+                            <label class="control-label" for="name">Name</label>
+                            <div class="controls"> <input type="text" name="name" value="" class="input-block-level" id="name"> </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="email_address">Email Address</label>
+                            <div class="controls">
+                                <input type="email" id="cusEmail" name="email" class="input-block-level">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="phone">Phone</label>
+                            <div class="controls">
+                                <input type="tel" id="cusPhone" name="phone" class="input-block-level">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="postal_code">Postal Code</label>
+                            <div class="controls"> <input type="text" name="postal_code" value="" class="input-block-level" id="postal_code"> </div>
+                        </div>
+                    </div>
+                    <div style="width: 48%; float:right;">
+                        <div class="control-group">
+                            <label class="control-label" for="address">Address</label>
+                            <div class="controls"> <input type="text" name="address" value="" class="input-block-level" id="address"> </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="city">City</label>
+                            <div class="controls"> <input type="text" name="city" value="" class="input-block-level" id="city"> </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="state">State</label>
+                            <div class="controls"> <input type="text" name="state" value="" class="input-block-level" id="state"> </div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label" for="country">Country</label>
+                            <div class="controls"> <input type="text" name="country" value="" class="input-block-level" id="country"> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
+                <button class="btn btn-primary" id="add-customer">Add Customer</button>
+            </div>
+        </div>
+        <div id="saleModal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="saleModalLabel" aria-hidden="true">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h3 id="saleModalLabel">Today's Sale</h3>
+            </div>
+            <div class="modal-body">
+                <div id="salediv"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
+            </div>
+        </div>
+        <div id="gmail_loading" style="display: none;">
+            <div class="blackbg"></div>
+            <div class="gmailLoader"> <img src="./POS Module _ Stock Manager Advance_files/gmail-loader.gif" alt="Loading ..."> Loading... </div>
+        </div>
+        <script type="text/javascript">
+            $(document).ready(function() {
+
+                var count = 1;
+                var total = 0;
+                var total_discount = 0;
+                var an = 1;
+                var discount_method = 2;
+                var tax_rates = [{"id":"1","name":"No Tax","rate":"0.00","type":"2"},{"id":"2","name":"VAT","rate":"24.00","type":"1"},{"id":"3","name":"GST","rate":"6.00","type":"1"}];
+                var discounts = [{"id":"1","name":"No Discount","discount":"0.00","type":"2"},{"id":"2","name":"2.5 Percent","discount":"2.50","type":"1"},{"id":"3","name":"5 Percent","discount":"5.00","type":"1"},{"id":"4","name":"10 Percent","discount":"10.00","type":"1"}];
+                var DT = 2;
+                var pr_tax;
+                                                    var discount2 = 0.00;
+                    var discount_type2 = 2;
+                                                    var tax_rate = 24.00;
+                    var tax_type = 1;
+                                var tax_value = 0;
+                                    var tax_rate2 = 0.00;
+                    var tax_type2 = 2;
+                                var tax_value2 = 0;
+                var ids = new Array();
+                var p_page = 0;
+                var page = 0;
+                var cat_id = 1;
+                var sproduct_name;
+                var slast;
+                var old_val;
+                var new_val;
+                var total_cp = 0;
+                var total_cats = 4;
+                var new_tax_rate;
+                var new_tax_type;
+                var old_tax_rate;
+                var old_tax_type;
+                var new_discount_rate;
+                var new_discount_type;
+                var old_discount_rate;
+                var old_discount_type;
+                add_row();
+                loadProducts();
+
+                function loadProducts() {
+                    $('button[id^="category"]').click(function() {
+                        if (cat_id != $(this).val()) {
+                            $('#gmail_loading').show();
+                            cat_id = $(this).val();
+                            $.ajax({
+                                type: "get",
+                                url: "index.php?module=pos&view=ajaxproducts",
+                                data: {category_id: cat_id, per_page: 'n'},
+                                dataType: "html",
+                                success: function(data) {
+                                    $('#proajax').empty();
+                                    var newPrs = $('<div></div>');
+                                    newPrs.html(data);
+                                    newPrs.appendTo("#proajax");
+                                }
+                            }).done(function() {
+                                add_row();
+                                $.ajax({
+                                    type: "get",
+                                    async: false,
+                                    url: "index.php?module=pos&view=total_cp",
+                                    data: {category_id: cat_id},
+                                    dataType: "html",
+                                    success: function(data) {
+                                        total_cp = data;
+                                    }
+                                });
+                                p_page = 'n';
+                                $('#gmail_loading').hide();
+                            });
+                        }
+                    });
+                }
+
+                $('#next').click(function() {
+                    if (p_page == 'n') {
+                        p_page = 0
+                    }
+                    p_page = p_page + 30;
+                    if (total_cp >= 30 && p_page < total_cp) {
+                        $('#gmail_loading').show();
+                        $.ajax({
+                            type: "get",
+                            url: "index.php?module=pos&view=ajaxproducts",
+                            data: {category_id: cat_id, per_page: p_page},
+                            dataType: "html",
+                            success: function(data) {
+                                $('#proajax').empty();
+                                var newPrs = $('<div></div>');
+                                newPrs.html(data);
+
+                                newPrs.appendTo("#proajax");
+                            }
+                        }).done(function() {
+                            add_row();
+                            $('#gmail_loading').hide();
+                        });
+                    } else {
+                        p_page = p_page - 30;
+                    }
+                });
+
+                $('#previous').click(function() {
+                    if (p_page == 'n') {
+                        p_page = 0;
+                    }
+                    if (p_page != 0) {
+                        $('#gmail_loading').show();
+                        p_page = p_page - 30;
+                        if (p_page == 0) {
+                            p_page = 'n'
+                        }
+                        $.ajax({
+                            type: "get",
+                            url: "index.php?module=pos&view=ajaxproducts",
+                            data: {category_id: cat_id, per_page: p_page},
+                            dataType: "html",
+                            success: function(data) {
+                                $('#proajax').empty();
+                                var newPrs = $('<div></div>');
+                                newPrs.html(data);
+
+                                newPrs.appendTo("#proajax");
+                            }
+
+                        }).done(function() {
+                            add_row();
+                            $('#gmail_loading').hide();
+                        });
+
+                    }
+                });
+
+                $("#saletbl").on("click", '.code', function() {
+                    var delID = $(this).attr('id');
+                    var dl_id = delID.split("-");
+                    var rw_no = dl_id[1];
+                    var q1 = $('#product-' + rw_no);
+                    var heading = $(this).text();
+            $('#item_serial_no').val($('#serial-' + rw_no).val());
+                                $('#item_serial_no').keyboard({
+                            autoAccept: true,
+                            alwaysOpen: false,
+                            usePreview: false
+                        });
+ $('#item_tax').val($('#tax_rate-' + rw_no).val());             $('#item_discount').val($('#discount-' + rw_no).val());                     $('#itemRowId').val(rw_no);
+
+                    $('#myModalLabel').text(heading);
+
+                    $('#itemModal').modal();
+
+                    return false;
+                });
+
+                $("#todaySale").click(function() {
+                    $.ajax({
+                        type: "get",
+                        async: false,
+                        url: "index.php?module=pos&view=today_sale",
+                        dataType: "html",
+                        success: function(data) {
+                            ts_data = data;
+                        },
+                        error: function() {
+                            bootbox.alert('<em>request_failed</em>');
+                            return false;
+                        }
+                    });
+                    $('#salediv').empty();
+                    var newTr = $('<div></div>');
+                    newTr.html(ts_data);
+                    newTr.appendTo("#salediv");
+                    $('#saleModal').modal();
+                    return false;
+                });
+                $("#updateRow").click(function() {
+                    $(this).text('Saving...');
+                    var rw_no = $('#itemRowId').val();
+                    old_val = $('#tax_rate-' + rw_no).val();
+                    old_ds = $('#discount-' + rw_no).val();
+ $('#serial-' + rw_no).val($('#item_serial_no').val());  $('#tax_rate-' + rw_no).val($('#item_tax').val());             $('#discount-' + rw_no).val($('#item_discount').val());                     var p = '#price-' + rw_no;
+                    var row_price = parseFloat($.trim($(p).val()));
+                        new_val = $('#item_tax').val();
+                        $.each(tax_rates, function() {
+                            if (this.id == new_val) {
+                                new_tax_rate = parseFloat(this.rate);
+                                new_tax_type = parseFloat(this.type);
+                            }
+                            if (this.id == old_val) {
+                                old_tax_rate = parseFloat(this.rate);
+                                old_tax_type = parseFloat(this.type);
+                            }
+                        });
+
+                        if (new_tax_type == 2) {
+                            new_pr_tax_rate = new_tax_rate;
+                        }
+                        if (new_tax_type == 1) {
+                            new_pr_tax_rate = (row_price * new_tax_rate) / 100;
+                        }
+                        if (old_tax_type == 2) {
+                            old_pr_tax_rate = old_tax_rate;
+                        }
+                        if (old_tax_type == 1) {
+                            old_pr_tax_rate = (row_price * old_tax_rate) / 100;
+                        }
+                        tax_value -= old_pr_tax_rate;
+                        tax_value += new_pr_tax_rate;
+                        current_tax = Math.abs(tax_value).toFixed(2);
+                        new_ds = $('#item_discount').val();
+                        $.each(discounts, function() {
+                            if (this.id == new_ds) {
+                                new_discount_rate = parseFloat(this.discount);
+                                new_discount_type = parseFloat(this.type);
+                            }
+                            if (this.id == old_ds) {
+                                old_discount_rate = parseFloat(this.discount);
+                                old_discount_type = parseFloat(this.type);
+                            }
+                        });
+
+
+                                if (new_discount_type == 2) {
+                                new_pr_discount = new_discount_rate;
+                            }
+                            if (new_discount_type == 1) {
+                                new_pr_discount = ((row_price + new_pr_tax_rate) * new_discount_rate) / 100;
+                            }
+                            if (old_discount_type == 2) {
+                                old_pr_discount = old_discount_rate;
+                            }
+                            if (old_discount_type == 1) {
+                                old_pr_discount = ((row_price + old_pr_tax_rate) * old_discount_rate) / 100;
+                            }
+
+                            total_discount -= old_pr_discount;
+                        total_discount += new_pr_discount;
+                        current_discount = Math.abs(total_discount).toFixed(2);
+                        var g_total = (total + tax_value + tax_value2) - total_discount;
+                    grand_total = Math.abs(g_total).toFixed(2);
+                    $("#total-payable").empty();
+                    $("#total-payable").append(grand_total);
+$('#item_serial_no').val('');$("#tax").empty();
+                                $("#tax").append(current_tax);
+                                $('#item_tax').val('');$("#ds").empty();
+                                $("#ds").append(current_discount);
+                                $('#item_discount').val('');
+                            $(this).text('Save');
+                            $('#itemModal').modal('hide');
+                            return false;
+                        });
+
+                        $("#showCustomerModal").click(function() {
+                            $('#customerModal').modal('show');
+                        });
+
+                        $("#add-customer").click(function() {
+                            var newCustomer = new Array();
+                            newCustomer[0] = $('#company').val();
+                            newCustomer[1] = $('#name').val();
+                            newCustomer[2] = $('#cusPhone').val();
+                            newCustomer[3] = $('#cusEmail').val();
+                            newCustomer[4] = $('#address').val();
+                            newCustomer[5] = $('#city').val();
+                            newCustomer[6] = $('#state').val();
+                            newCustomer[7] = $('#postal_code').val();
+                            newCustomer[8] = $('#country').val();
+                            $.ajax({
+                                type: "post",
+                                async: false,
+                                url: "index.php?module=pos&view=add_customer",
+                                data: {csrf_sma: "22779d1eed41c7be7d9675c05c387d80", data: newCustomer},
+                                dataType: "html",
+                                success: function(data) {
+                                    result = data;
+                                },
+                                error: function() {
+                                    bootbox.alert('<em>customer_request_failed</em>');
+                                    result = false;
+                                    return false;
+                                }
+                            });
+                            if (result == 'Customer Successfully Added') {
+                                $('#customerModal').modal('hide');
+                                $('#company').val('');
+                                $('#name').val('');
+                                $('#cusPhone').val('');
+                                $('#cusEmail').val('');
+                                $('#address').val('');
+                                $('#city').val('');
+                                $('#state').val('');
+                                $('#postal_code').val('');
+                                $('#country').val('');
+                                bootbox.alert('Customer Successfully Added');
+                            } else {
+                                var error = $('<div class=\"alert alert-error\"></div>');
+                                error.html("<button type=\"button\" class=\"close\" data-dismiss=\"alert\">&times;</button>" + result);
+                                error.appendTo("#customerError");
+                                return false;
+                            }
+                        });
+
+                        var pprice;
+                        $("#saletbl").on("click", 'input[id^="price"]', function() {
+                            var delID = $(this).attr('id');
+                            var dl_id = delID.split("-");
+                            var rw_no = dl_id[1];
+                            pprice = $(this).val();
+                            var q1 = $('#quantity-' + rw_no);
+                            q1.focus();
+                            return false;
+                        });
+
+
+                        $("#saletbl").on("click", 'button[class^="del_row"]', function() {
+                            var delID = $(this).attr('id');
+                            var dl_id = delID.split("-");
+                            var rw_no = dl_id[1];
+                            var p1 = $('#price-' + rw_no);
+                            var q1 = $('#quantity-' + rw_no);
+
+                                var t1 = $('#tax_rate-' + rw_no);
+                                var t1_val = t1.val();
+                                $.each(tax_rates, function() {
+                                    if (this.id == t1_val) {
+                                        new_tax_rate = parseFloat(this.rate);
+                                        new_tax_type = parseFloat(this.type);
+                                    }
+                                });
+
+
+                                var d1 = $('#discount-' + rw_no);
+                                var d1_val = d1.val();
+                                $.each(discounts, function() {
+                                    if(this.id == d1_val){
+                                            new_discount_rate = parseFloat(this.discount);
+                                            new_discount_type = parseFloat(this.type);
+                                    }
+                                });
+                                
+
+                            var row_price = parseFloat(p1.val());
+                            var row_quantity = parseInt(q1.val());
+                            total = total - row_price;
+                            current = parseFloat(total).toFixed(2);
+                            count = count - row_quantity;
+                            if (isNaN(count)) {
+                                bootbox.alert('An error occured in the calculation. Please add products again. Thank you!');
+                                $('#cancel').trigger('click');
+                                return false;
+                            }
+                            if (isNaN(current)) {
+                                bootbox.alert('An error occured in the calculation. Please add products again. Thank you!');
+                                $('#cancel').trigger('click');
+                                return false;
+                            }
+                                if (new_tax_type == 2) {
+                                    new_pr_tax_rate = new_tax_rate;
+                                }
+                                if (new_tax_type == 1) {
+                                    new_pr_tax_rate = (row_price * new_tax_rate) / 100;
+                                }
+                                tax_value = tax_value - new_pr_tax_rate;
+                                current_tax = Math.abs(tax_value).toFixed(2);
+
+
+                                        if (new_discount_type == 2) {
+                                        new_pr_discount = new_discount_rate;
+                                    }
+                                    if (new_discount_type == 1) {
+                                        new_pr_discount = ((row_price + new_pr_tax_rate) * new_discount_rate) / 100;
+                                    }
+                                    total_discount = total_discount - new_pr_discount;
+
+                                if (tax_type2 == 2) {
+                                    tax_value2 = tax_rate2;
+                                }
+                                if (tax_type2 == 1) {
+                                    tax_value2 = (total * tax_rate2) / 100;
+                                }
+                                current_tax2 = Math.abs(tax_value2).toFixed(2);
+                            var g_total = (total + tax_value + tax_value2) - total_discount;
+                            current_discount = Math.abs(total_discount).toFixed(2);
+                            grand_total = Math.abs(g_total).toFixed(2);
+
+                            $("#total-payable").empty();
+                            $("#total-payable").append(grand_total);
+                            $("#total").empty();
+                            $("#total").append(current);
+                            $("#count").empty();
+                            $("#count").append(count - 1);
+$("#tax").empty();
+                                         $("#tax").append(current_tax);
+$("#tax2").empty();
+                                         $("#tax2").append(current_tax2);
+$("#ds").empty();
+                                         $("#ds").append(current_discount);
+
+                                     an--;
+                                     row_id = $("#row_" + rw_no);
+                                     row_id.remove();
+
+                                 });
+
+                                 $("#saletbl").on("focus", ".keyboard", function() {
+                                     key_pad();
+                                 });
+
+
+                                 function add_row() {
+                                     $('button[id^="product"]').click(function() {
+                                         if (count >= 1000) {
+                                             bootbox.alert("You have reached the quanrity limit 999.");
+                                             return false;
+                                         }
+                                         if (an >= 51) {
+                                             bootbox.alert("Max Allowed Reached! Please add payment for this and open new bill for all next items. Thank you!");
+                                             $('#gmail_loading').hide();
+                                             var divElement = document.getElementById('protbldiv');
+                                             divElement.scrollTop = divElement.scrollHeight;
+                                             return false;
+                                         }
+                                         $('#gmail_loading').show();
+                                         var v = $(this).val();
+                                         $.ajax({
+                                             type: "get",
+                                             async: false,
+                                             url: "index.php?module=pos&view=price",
+                                             data: {code: v},
+                                             dataType: "json",
+                                             success: function(data) {
+                                                 item_price = parseFloat(data.price);
+                                                 prod_name = data.name;
+                                                 prod_code = data.code;
+                                                 pr_tax = data.tax_rate;
+                                             }
+                                         });
+                                         var leng = $(this).attr('id').length;
+                                         var last = $(this).attr('id').substr(leng - 4);
+                                         var pric = 'price' + last;
+                                         var quan = 'quantity' + last;
+                                         var code = 'code' + last;
+                                         var prod_tax = 0;
+                                         $.each(tax_rates, function() {
+                                             if (pr_tax) {
+                                                 if (this.id == pr_tax.id) {
+                                                     prod_tax = this.id;
+                                                 }
+                                             }
+                                         });
+                                         var pt = prod_tax ? prod_tax : DT;
+                                         var newTr = $('<tr id="row_' + count + last + '"></tr>');
+                                         newTr.html('<td id="satu" style="text-align:center; width: 27px;"><button type="button" class="del_row" id="del-' + count + last + '" value="' + item_price + '"><i class="icon-trash"></i></button></td><td><input type="hidden" name="product' + count + '" value="' + prod_code + '" id="product-' + count + last + '"><input type="hidden" name="serial' + count + '" value="" id="serial-' + count + last + '"><input type="hidden" name="tax_rate' + count + '" value="' + pt + '" id="tax_rate-' + count + last + '"><input type="hidden" name="discount' + count + '" value="1" id="discount-' + count + last + '"><a href="#" id="model-' + count + last + '" class="code">' + prod_name + '</a><input type="hidden" name="price' + count + '" value="' + parseFloat(item_price).toFixed(2) + '" id="oprice-' + count + last + '"></td><td style="text-align:center;"><input class="keyboard" onClick="this.select();" name="quantity' + count + '" type="text" value="1" autocomplete="off" id="quantity-' + count + last + '"></td><td style="padding-right: 10px; text-align:right;"><input type="text" class="price" name="unit_price' + count + '" value="' + parseFloat(item_price).toFixed(2) + '" id="price-' + count + last + '"></td>');
+
+                                         newTr.appendTo("#saletbl");
+
+                                         total += item_price;
+                                         current = parseFloat(total).toFixed(2);
+                                             if (pr_tax) {
+                                                 if (pr_tax.type == 2) {
+                                                     pr_tax_rate = parseFloat(pr_tax.rate);
+                                                 }
+                                                 if (pr_tax.type == 1) {
+                                                     pr_tax_rate = (item_price * parseFloat(pr_tax.rate)) / 100;
+                                                 }
+                                                 tax_value += pr_tax_rate;
+                                             } else {
+                                                 if (tax_type == 2) {
+                                                     new_tax_value = tax_rate;
+                                                 }
+                                                 if (tax_type == 1) {
+                                                     new_tax_value = (item_price * tax_rate) / 100;
+                                                 }
+                                                 tax_value += new_tax_value
+                                             }
+                                             current_tax = parseFloat(tax_value).toFixed(2);
+                                             if (tax_type2 == 2) {
+                                                 tax_value2 = tax_rate2;
+                                             }
+                                             if (tax_type2 == 1) {
+                                                 tax_value2 = (total * tax_rate2) / 100;
+                                             }
+                                             current_tax2 = parseFloat(tax_value2).toFixed(2);
+
+
+                                             if (discount_type2 == 2) {
+                                                 new_discount_value2 = discount2;
+                                             }
+                                             if (discount_type2 == 1) {
+                                                 new_discount_value2 = ((item_price + new_tax_value) * discount2) / 100;
+                                             }
+                                             total_discount += new_discount_value2;
+                                             current_discount = parseFloat(total_discount).toFixed(2);
+                                         var g_total = total + tax_value + tax_value2 - total_discount;
+                                         grand_total = parseFloat(g_total).toFixed(2);
+
+                                         $("#total-payable").empty();
+                                         $("#total-payable").append(grand_total);
+                                         $("#total").empty();
+                                         $("#total").append(current);
+                                         $("#count").empty();
+                                         $("#count").append(count);
+$("#tax").empty();
+                                             $("#tax").append(current_tax);$("#tax2").empty(); $("#tax2").append(current_tax2);                $("#ds").empty(); $("#ds").append(current_discount);
+
+                                         count++;
+                                         an++;
+                                         var divElement = document.getElementById('protbldiv');
+                                         divElement.scrollTop = divElement.scrollHeight;
+
+                                         $('#gmail_loading').hide();
+
+
+                                     });
+
+                                 }
+
+                                 function key_pad() {
+                                     $('.keyboard').keyboard({
+                                         restrictInput: true,
+                                         preventPaste: true,
+                                         autoAccept: true,
+                                         alwaysOpen: false,
+                                         openOn: 'click',
+                                         layout: 'costom',
+                                         display: {
+                                             'a': '\u2714:Accept (Shift-Enter)',
+                                             'accept': 'Accept:Accept (Shift-Enter)',
+                                             'b': '\u2190:Backspace',
+                                             'bksp': 'Bksp:Backspace',
+                                             'c': '\u2716:Cancel (Esc)',
+                                             'cancel': 'Cancel:Cancel (Esc)',
+                                             'clear': 'C:Clear'
+
+                                         },
+                                         position: {
+                                             of: null,
+                                             my: 'center top',
+                                             at: 'center top',
+                                             at2: 'center bottom'
+                                         },
+                                         usePreview: false,
+                                         customLayout: {
+                                             'default': [
+                                                 '1 2 3 {b}',
+                                                 '4 5 6 {clear}',
+                                                 '7 8 9 0',
+                                                 '{accept} {cancel}'
+                                             ]
+                                         },
+                                         beforeClose: function(e, keyboard, el, accepted) {
+                                             var before_qty = parseInt(keyboard.originalContent);
+                                             var after_qty = parseInt(el.value);
+                                             var row_id = $(this).attr('id');
+                                             var sp_id = row_id.split("-");
+                                             var id_no = sp_id[1];
+                                             var p = '#price-' + id_no;
+                                             var row_price = parseFloat($.trim($(p).val()));
+                                             if (before_qty == 1) {
+                                                 product_price = row_price;
+                                             }
+                                             if (before_qty > 1) {
+                                                 product_price = (row_price / before_qty);
+                                             }
+                                             var gross_total = after_qty * product_price;
+                                             var b_count = (count - before_qty);
+                                             var a_count = (b_count + after_qty);
+                                             count = a_count;
+                                             var b_total = (total - row_price);
+                                             var a_total = (b_total + gross_total);
+                                             total = a_total;
+                                             gross_total = parseFloat(gross_total).toFixed(2);
+                                             $(p).val(gross_total);
+                                             current = parseFloat(total).toFixed(2);
+                                                 var pr_tax_id = $('#tax_rate-' + id_no).val();
+                                                 $.each(tax_rates, function() {
+                                                     if (this.id == pr_tax_id) {
+                                                         new_tax_rate = parseFloat(this.rate);
+                                                         new_tax_type = parseFloat(this.type);
+                                                     }
+
+                                                 });
+
+                                                 if (new_tax_type == 2) {
+                                                     new_tax_value = new_tax_rate;
+                                                 }
+                                                 if (new_tax_type == 1) {
+                                                     new_tax_value = (product_price * new_tax_rate) / 100;
+                                                 }
+                                                 tax_value = tax_value - (new_tax_value * before_qty);
+                                                 tax_value = tax_value + (new_tax_value * after_qty);
+                                                 current_tax = parseFloat(tax_value).toFixed(2);
+
+                                                 var pr_ds_id = $('#discount-' + id_no).val();
+                                                 $.each(discounts, function() {
+                                                    if(this.id == pr_ds_id){
+                                                            new_discount_rate = parseFloat(this.discount);
+                                                            new_discount_type = parseFloat(this.type);
+                                                    }
+                                                  });  
+
+                                                         if (new_discount_type == 2) {
+                                                         new_pr_discount = new_discount_rate;
+                                                     }
+                                                     if (new_discount_type == 1) {
+                                                         new_pr_discount = ((product_price + new_tax_value) * new_discount_rate) / 100;
+                                                     }
+                                                     total_discount = total_discount - (new_pr_discount * before_qty);
+                                                 total_discount = total_discount + (new_pr_discount * after_qty);
+                                                 current_discount = parseFloat(total_discount).toFixed(2);
+
+                                                 if (tax_type2 == 2) {
+                                                     tax_value2 = tax_rate2;
+                                                 }
+                                                 if (tax_type2 == 1) {
+                                                     tax_value2 = (total * tax_rate2) / 100;
+                                                 }
+                                                 current_tax2 = parseFloat(tax_value2).toFixed(2);
+
+
+                                             var g_total = (total + tax_value + tax_value2) - total_discount;
+                                             grand_total = parseFloat(g_total).toFixed(2);
+
+                                             $("#total-payable").empty();
+                                             $("#total").empty();
+                                             $("#count").empty();
+$("#tax").empty();
+                                                 $("#tax").append(current_tax);$("#tax2").empty(); $("#tax2").append(current_tax2);                    $("#ds").empty(); $("#ds").append(current_discount);
+                                             $("#total-payable").append(grand_total);
+                                             $("#total").append(current);
+                                             $("#count").append(count - 1);
+
+                                         }
+                                     });
+
+                                 }
+
+                                 $("#customer").autocomplete({
+                                     source: function(request, response) {
+                                         $.ajax({url: "http://localhost:82/pos/index.php?module=customers&view=suggestions",
+                                             data: {csrf_sma: "22779d1eed41c7be7d9675c05c387d80", term: $("#customer").val()},
+                                             dataType: "json",
+                                             type: "get",
+                                             success: function(data) {
+                                                 response(data);
+                                             }
+                                         });
+                                     },
+                                     minLength: 2,
+                                     error: function() {
+                                         bootbox.alert('Request Failed, Please try again!');
+                                         $('.ui-autocomplete-loading').removeClass("ui-autocomplete-loading");
+                                     }
+                                 });
+
+
+                                 $('#scancode').keydown(function(e) {
+                                     if (e.keyCode == 13){
+
+                                     if (count >= 1000) {
+                                     bootbox.alert("You have reached the quanrity limit 999.");
+                                             return false;
+                                     }
+                                     if (an >= 51){
+                                     bootbox.alert("Max Allowed Reached! Please add payment for this and open new bill for all next items. Thank you!");
+                                             $('#gmail_loading').hide();
+                                             var divElement = document.getElementById('protbldiv');
+                                             divElement.scrollTop = divElement.scrollHeight;
+                                             return false;
+                                     }
+
+
+
+                                     $('#gmail_loading').show();
+                                             var v = $(this).val();
+                                             $.ajax({
+                                             type: "get",
+                                                     async: false,
+                                                     url: "index.php?module=pos&view=scan_product",
+                                                     data: { csrf_sma: "22779d1eed41c7be7d9675c05c387d80", code: v },
+                                                     dataType: "json",
+                                                     success: function(data) {
+                                                         if (data != null) {
+                                                             item_price = parseFloat(data.item_price).toFixed(2);
+                                                             sproduct_name = data.product_name;
+                                                             sproduct_code = data.product_code;
+                                                             pr_tax = data.tax_rate;
+                                                             slast = data.last;
+                                                         } else {
+                                                             item_price = null;
+                                                         }
+                                                     },
+                                                     error: function() {
+                                                         bootbox.alert('Request Failed, Please check your code and try again!');
+                                                         item_price = false;
+                                                     }
+
+                                             });
+                                             if (item_price == false) { $(this).val(''); $('#gmail_loading').hide(); return false; }
+                                     if (item_price == null) { $(this).val(''); bootbox.alert('Request Failed, Please check your code and try again!'); $('#gmail_loading').hide(); return false; }
+                                     var prod_tax = 0;
+                                             $.each(tax_rates, function() {
+                                                 if (pr_tax) {
+                                                     if (this.id == pr_tax.id) {
+                                                         prod_tax = this.id;
+                                                     }
+                                                 }
+                                             });
+                                             var pt = prod_tax ? prod_tax : DT;
+                                             var newTr = $('<tr id="row_' + count + slast + '"></tr>');
+                                             newTr.html('<td id="satu" style="text-align:center; width: 27px;"><button type="button" class="del_row" id="del-' + count + slast + '" value="' + item_price + '"><i class="icon-trash"></i></button></td><td><input type="hidden" name="product' + count + '" value="' + sproduct_code + '" id="product-' + count + slast + '"><input type="hidden" name="serial' + count + '" value="" id="serial-' + count + slast + '"><input type="hidden" name="tax_rate' + count + '" value="' + pt + '" id="tax_rate-' + count + slast + '"><input type="hidden" name="discount' + count + '" value="1" id="discount-' + count + slast + '"><a href="#" id="model-' + count + slast + '" class="code">' + sproduct_name + '</a><input type="hidden" name="price' + count + '" value="' + parseFloat(item_price).toFixed(2) + '" id="oprice-' + count + slast + '"></td><td style="text-align:center;"><input class="keyboard" onClick="this.select();" name="quantity' + count + '" type="text" value="1" autocomplete="off" id="quantity-' + count + slast + '"></td><td style="padding-right: 10px; text-align:right;"><input type="text" class="price" name="unit_price' + count + '" value="' + parseFloat(item_price).toFixed(2) + '" id="price-' + count + slast + '"></td>');
+                                             newTr.appendTo("#saletbl");
+                                             total += parseFloat(item_price);
+                                             current = parseFloat(total).toFixed(2);
+                                         if (pr_tax) {
+                                         if (pr_tax.type == 2){ pr_tax_rate = parseFloat(pr_tax.rate); }
+                                         if (pr_tax.type == 1){ pr_tax_rate = (item_price * parseFloat(pr_tax.rate)) / 100; }
+                                         tax_value += pr_tax_rate;
+                                         } else {
+                                         if (tax_type == 2){ new_tax_value = tax_rate; }
+                                         if (tax_type == 1){ new_tax_value = (item_price * tax_rate) / 100; }
+                                         tax_value += new_tax_value
+                                         }
+                                         current_tax = parseFloat(tax_value).toFixed(2);
+                                         if (tax_type2 == 2){ tax_value2 = tax_rate2; }
+                                         if (tax_type2 == 1){ tax_value2 = (total * tax_rate2) / 100; }
+                                         current_tax2 = parseFloat(tax_value2).toFixed(2);
+
+
+                                         if (discount_type2 == 2){ new_discount_value2 = discount2; }
+                                         if (discount_type2 == 1){ new_discount_value2 = ((parseFloat(item_price) + new_tax_value) * discount2) / 100; }
+                                         total_discount += new_discount_value2;
+                                                 current_discount = parseFloat(total_discount).toFixed(2);
+                                     var g_total = total + tax_value + tax_value2 - total_discount;
+                                             grand_total = parseFloat(g_total).toFixed(2);
+                                             $("#total-payable").empty(); $("#total-payable").append(grand_total);
+                                             $("#total").empty(); $("#total").append(current);
+                                             $("#count").empty(); $("#count").append(count);
+$("#tax").empty(); $("#tax").append(current_tax);$("#tax2").empty(); $("#tax2").append(current_tax2); $("#ds").empty(); $("#ds").append(current_discount);
+
+
+                                     count++;
+                                     an++;
+
+                                     var divElement = document.getElementById('protbldiv');
+                                     divElement.scrollTop = divElement.scrollHeight;
+
+                                     $(this).val('');
+                                     $('#gmail_loading').hide();
+                                     e.preventDefault();
+                                     return false;
+                                 }
+
+
+                                 });
+                                         $('#scancode').bind('keypress', function(e) {
+                                     if (e.keyCode == 13) {
+                                         e.preventDefault();
+                                         return false;
+                                     }
+                                 });
+
+                                 $("#cancel").click(function() {
+                                     if (count <= 1) {
+                                         bootbox.alert('There is no product. Thank you!');
+                                         return false;
+                                     }
+
+                                     bootbox.confirm("Are you sure you want to Cancel Sale?", function(gotit) {
+                                         if (gotit) {
+
+                                         $("#saletbl").empty();
+                                                 count = 1;
+                                                 total = 0;
+                                                 tax_value = 0;
+                                                 tax_value2 = 0;
+                                                 an = 1;
+                                                 total_discount = 0;
+                                                 current = parseFloat(total).toFixed(2);
+                                                 current_tax = parseFloat(tax_value).toFixed(2);
+                                                 var g_total = total + tax_value;
+                                                 grand_total = parseFloat(g_total).toFixed(2);
+                                                 $("#total-payable").empty();
+                                                 $("#total").empty();
+                                                 $("#count").empty();
+$("#tax").empty(); $("#tax").append(current_tax);$("#tax2").empty(); $("#tax2").append(current_tax); $("#ds").empty(); $("#ds").append(current_tax);
+                                         $("#total-payable").append(grand_total);
+                                         $("#total").append(current);
+                                         $("#count").append(count - 1);
+
+                                     }
+
+                                     });
+                                 });
+                                     $('#paymentModal').on('change', '#s_biller', function(){ $('#biller').val($(this).val()); });
+                                     $('#paymentModal').on('change', '#s_warehouse', function(){ $('#warehouse').val($(this).val()); });
+                                     $('#paymentModal').on('blur', '.pa', function(){ $('#paid_val').val($(this).val()); });
+                                     $('#paymentModal').on('change', '#pcc', function(){ $('#cc_no_val').val($(this).val()); });
+                                     $('#paymentModal').on('change', '#pcc_holder', function(){ $('#cc_holder_val').val($(this).val()); });
+                                     $('#paymentModal').on('change', '#cheque_no', function(){ $('#cheque_no_val').val($(this).val()); });
+                                 
+                                 $("#payment").click(function() {
+
+                                     var twt = (total + tax_value + tax_value2) - total_discount;
+                                     count = count - 1;
+                                     if (isNaN(twt) || twt == 0) {
+                                         bootbox.alert('Please add product before peyemnt. Thank you!');
+                                         return false;
+                                     }
+                                     twt = parseFloat(twt).toFixed(2);
+
+                                     $('#twt').text(twt);
+                                     $('#item_count').text(count);
+                                     $('#paid-amount').change(function(){ $('#paid_val').val($(this).val()); });
+                                     $('#ptclick').trigger('click');
+                                     count = count + 1;
+                                     
+                                     $('#paymentModal').modal();
+                                     
+                                     $("#paid_by").change(function() {
+                                         var p_val = $(this).val();
+                                         $('#rpaidby').val(p_val);
+                                         if(p_val == 'cash') {
+                                            $('.pcheque').hide();
+                                            $('.pcc').hide();
+                                            $('.pcash').show();
+                                             $('input[id^="paid-amount"]').keydown(function(e) {
+                                                 paid = $(this).val();
+                                                 if (e.keyCode == 13) {
+                                                     if (paid < total) {
+                                                         bootbox.alert('Paid amount is less than the payable amount.');
+                                                         return false;
+                                                     }
+                                                     $("#balance").empty();
+                                                     var balance = paid - twt;
+                                                     balance = parseFloat(balance).toFixed(2);
+                                                     $("#balance").append(balance);
+
+                                                     e.preventDefault();
+                                                     return false;
+                                                 }
+                                             });
+                                         } else if (p_val == 'CC') { 
+                                                $('.pcheque').hide();
+                                                $('.pcash').hide();
+                                                $('.pcc').show();
+                                        } else if (p_val == 'Cheque') { 
+                                                $('.pcc').hide();
+                                                $('.pcash').hide();
+                                                $('.pcheque').show();
+                                        } else {
+                                                $('.pcheque').hide();
+                                                $('.pcc').hide();
+                                                $('.pcash').hide();
+                                        }                                        
+                                     });
+                                     
+                                     $('#paid-amount').keyboard({
+                                         restrictInput: true,
+                                         preventPaste: true,
+                                         autoAccept: true,
+                                         alwaysOpen: false,
+                                         openOn: 'click',
+                                         layout: 'costom',
+                                         display: {
+                                             'a': '\u2714:Accept (Shift-Enter)',
+                                             'accept': 'Accept:Accept (Shift-Enter)',
+                                             'b': '\u2190:Backspace',
+                                             'bksp': 'Bksp:Backspace',
+                                             'c': '\u2716:Cancel (Esc)',
+                                             'cancel': 'Cancel:Cancel (Esc)',
+                                             'clear': 'C:Clear'
+                                         },
+                                         position: {
+                                             of: null,
+                                             my: 'center top',
+                                             at: 'center top',
+                                             at2: 'center bottom'
+                                         },
+                                         usePreview: false,
+                                         customLayout: {
+                                             'default': [
+                                                 '1 2 3 {clear}',
+                                                 '4 5 6 .',
+                                                 '7 8 9 0',
+                                                 '{accept} {cancel}'
+                                             ]
+                                         },
+                                         beforeClose: function(e, keyboard, el, accepted) {
+
+                                             var paid = parseFloat(el.value);
+                                             if (paid < twt) {
+                                                 bootbox.alert('Paid amount is less than the payable amount.');
+                                                 $(this).val('');
+                                                 return false;
+                                             }
+                                             $("#balance").empty();
+                                             var balance = paid - twt;
+                                             balance = parseFloat(balance).toFixed(2);
+                                             if (balance != "NaN") {
+                                                 $("#balance").append(balance);
+                                             }
+                                         }
+                                     });
+
+                                 });
+
+                                 $("#paymentModal").on("click", '#submit-sale', function() {
+                                     $('#total_item').val(count);
+                                     bootbox.confirm("Are you sure you want to Submit Sale?", function(gotit) {
+                                         if (gotit) {
+                                             $('#submit').trigger('click');
+                                         }
+                                     });
+                                     $('#bootbox-modal').on('shown', function() {
+                                         $('#paymentModal').css('opacity', .4);
+                                     });
+                                     $('#bootbox-modal').on('hidden', function() {
+                                         $('#paymentModal').css('opacity', 1);
+                                     });
+
+                                 });
+
+
+                                 $('#suspend').click(function() {
+                                     if (count <= 1) {
+                                         bootbox.alert('Please add product before suspending the sale. Thank you!');
+                                         return false;
+                                     }
+                                     suspend = $('<span></span>');
+                                         suspend.html('<input type="hidden" name="suspend" value="yes" />');
+                                     suspend.appendTo("#hidesuspend");
+                                     $('#total_item').val(count);
+                                     bootbox.confirm("Are you sure you want to suspend Sale?", function(gotit) {
+                                         if (gotit) {
+                                             $('#submit').trigger('click');
+                                         }
+                                     });
+
+                                 });
+                                 
+
+                        $('a').each(function() {
+                            $(this).click(function() {
+                                if (($(this).attr("href") != '#' && an > 1) && $(this).attr("class") != 'external') {
+                                    gotit = confirm('You will lose sale data. Press OK to leave and Cancel to Stay on this page.');
+                                    if (!gotit) {
+                                        return false;
+                                    }
+                                }
+                            });
+                        });
+
+                        $('#cats').carouFredSel({
+                            auto: false,
+                            prev: '#prev2',
+                            next: '#next2',
+                            pagination: "#pager2",
+                            mousewheel: true,
+                            swipe: {
+                                onMouse: true,
+                                onTouch: true
+                            }
+                        });
+
+                    });
+
+
+                    $(function() {
+                        setTimeout(function() {
+                            $(".alert").hide('blind', {}, 500)
+                        }, 5000);
+                    });
+
+                        function sivamtime() {
+                            now = new Date();
+                            var month_names = new Array( );
+                            month_names[month_names.length] = "January";
+                            month_names[month_names.length] = "February";
+                            month_names[month_names.length] = "March";
+                            month_names[month_names.length] = "April";
+                            month_names[month_names.length] = "May";
+                            month_names[month_names.length] = "June";
+                            month_names[month_names.length] = "July";
+                            month_names[month_names.length] = "August";
+                            month_names[month_names.length] = "September";
+                            month_names[month_names.length] = "October";
+                            month_names[month_names.length] = "November";
+                            month_names[month_names.length] = "December";
+                            var day_names = new Array( );
+                            day_names[day_names.length] = "Sunday";
+                            day_names[day_names.length] = "Monday";
+                            day_names[day_names.length] = "Tuesday";
+                            day_names[day_names.length] = "Wednesday";
+                            day_names[day_names.length] = "Thursday";
+                            day_names[day_names.length] = "Friday";
+                            day_names[day_names.length] = "Saturday";
+                            hour = now.getHours();
+                            min = now.getMinutes();
+                            sec = now.getSeconds();
+                            if (min <= 9) {
+                                min = "0" + min;
+                            }
+                            if (sec <= 9) {
+                                sec = "0" + sec;
+                            }
+                            if (hour > 12) {
+                                hour = hour - 12;
+                                add = "PM";
+                            }
+                            else {
+                                hour = hour;
+                                add = "AM";
+                            }
+                            if (hour == 12) {
+                                add = "PM";
+                            }
+                            time = day_names[now.getDay()] + ", " + now.getDate() + " " + month_names[now.getMonth()] + " " + now.getFullYear() + ", " + ((hour <= 9) ? "0" + hour : hour) + ":" + min + ":" + sec + " " + add;
+                            if (document.getElementById) {
+                                document.getElementById('theTime').innerHTML = time;
+                            }
+                            else if (document.layers) {
+                                document.layers.theTime.document.write(time);
+                                document.layers.theTime.document.close();
+                            }
+                            setTimeout("sivamtime()", 1000);
+                        }
+                        window.onload = sivamtime;
+        </script>
+    
+<ul class="ui-autocomplete ui-front ui-menu ui-widget ui-widget-content ui-corner-all" id="ui-id-1" tabindex="0" style="display: none;"></ul></body></html>
